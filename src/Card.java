@@ -1,50 +1,27 @@
 public class Card {
-    private String name;
-    private CardType cardType;
-    private String fileName;
+    private final String name;
+    private final CardType cardType;
 
-    public Card(String name) {
+
+    public Card(String name, CardType cardType) {
         this.name = name;
-        generateCard(name);
+        this.cardType = cardType;
     }
 
     public String getName() {
         return name;
     }
 
-    public CardType getCardType() {
+    public CardType getType() {
         return cardType;
     }
 
-    public String getFileName() {
-        return fileName;
+    public String getImagePath() {
+        return "";
     }
 
-    private void generateCard(String name) {
-        switch (name.toLowerCase()) {
-            case "crown":
-                this.cardType = CardType.CROWN;
-                this.fileName = "crown.png";
-                break;
-
-            case "prince":
-                this.cardType = CardType.PRINCE;
-                this.fileName = "prince.png";
-                break;
-
-            case "coercion":
-                this.cardType = CardType.COERCION;
-                this.fileName = "coercion.png";
-                break;
-
-            case "conspirator":
-                this.cardType = CardType.CONSPIRATOR;
-                this.fileName = "conspirator.png";
-                break;
-
-            default:
-                throw new IllegalArgumentException("Unknown card name: " + name);
-        }
+    public String getDescription() {
+        return "";
     }
 
     @Override
